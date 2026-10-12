@@ -16,11 +16,28 @@ The optical setup used a 780 nm laser, a Gooch & Housego 3100-126 AOM, a G&H 110
 
 ### How the controllers were configured
 
-All three implementations supported a setpoint and a lock/hold function. In normal operation, the controller corrected the difference between the measurement and setpoint. HOLD paused the correction, with the implementation differing by platform.
+Each controller compared the measured voltage with a target voltage, called the **setpoint**, and adjusted its output to reduce the difference. **LOCK** enabled feedback correction; **HOLD** paused it. The implementations used in the comparison are described separately below.
 
-- **Moku:Go:** a custom GenInst module supplied the measured signal and reference to the stock PID Controller. The reference was Input 2 plus the offset entered in Control0. During HOLD, GenInst supplied the same latency-matched signal to both PID inputs, making the error zero and stopping integral accumulation.
-- **QNimble Quarto:** our firmware and Python GUI operated two independent PID loops, each updated at 250 kHz. Inputs 1/2 controlled DAC 1, and Inputs 3/4 controlled DAC 2. Each DAC was limited to 0–2 V, the integral contribution was limited to ±2 V, and HOLD retained the last P, I, and D contributions. The derivative was calculated from the measured signal to avoid a sudden derivative response when the setpoint changed.
-- **Red Pitaya Gen1:** Wanlin's FPGA implementation provided PI control, lock/hold, and external or triggered setpoint operation. We used the notebook to calibrate the board's voltage gain and offset before taking measurements.
+#### Moku:Go
+
+- **Control implementation:** We used Moku's stock PID Controller. A custom GenInst module routed the measurement and setpoint signals into it.
+- **Inputs and output:** Physical Input 1 carried the measured signal. The setpoint was Physical Input 2 plus the offset entered in Control0. With Input 2 at zero, Control0 provided a manual setpoint. The PID drove Physical Output 1.
+- **HOLD behavior:** GenInst sent the same measured sample to both PID inputs. This made the error zero and stopped the integral term from accumulating further correction.
+
+#### QNimble Quarto
+
+- **Control implementation:** We wrote firmware for two independent PID loops and a Python interface for configuring them. Each loop updated every 4 µs, or 250,000 times per second.
+- **Inputs and outputs:** Loop 1 used Input 1 for the measurement, Input 2 for the external setpoint, and Output 1 for the correction. Loop 2 used Inputs 3 and 4 and Output 2 in the same way. Each loop could also use a manual setpoint entered through the Python interface.
+- **HOLD behavior:** The firmware froze the current P, I, and D contributions, keeping the output voltage fixed until feedback resumed.
+- **Voltage limits:** Each output was restricted to 0–2 V. The integral (I) contribution was limited separately to ±2 V.
+- **Derivative calculation:** The derivative (D) term used the rate of change of the measured input voltage. The setpoint was excluded from this calculation.
+
+#### Red Pitaya Gen1
+
+- **Control implementation:** We used Wanlin's FPGA-based PI controller, operated through PyRPL and a Jupyter notebook. This was the Gen1 system used in the comparison; the Gen2 Pro upgrade is described in Section 3.
+- **Inputs and output:** The electrical self-loop tests used Input 1 for the measurement, Input 2 for the reference, and Output 1 for the correction. Wanlin's code also supported external and triggered setpoint operation.
+- **HOLD behavior:** Lock/hold control was provided by Wanlin's FPGA logic. We retained that implementation in the Python compatibility update.
+- **Calibration:** Before taking measurements, we used the notebook to correct the board's voltage gain and zero offset.
 
 ### How quickly did each controller respond?
 
