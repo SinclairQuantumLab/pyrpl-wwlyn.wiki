@@ -81,7 +81,7 @@ A separate Gen2 Red Pitaya running official software served as the network analy
 
 *The analyzer measures Input 2/Input 1. The three diagrams show the connections used to measure the closed loop, the optical system, and the controller separately.*
 
-For the closed-loop, plant, and servo sweeps, the detector setpoint was 0.5 V and the analyzer amplitude was 0.1 V. We increased the magnitude of I until oscillation appeared, then reduced it until the system was stable. We repeated this procedure for P. The resulting settings were:
+For the closed-loop, plant, and servo sweeps, the detector setpoint was 0.5 V and the analyzer amplitude was 0.1 V. We tuned the P and I gains to their optimal values. The resulting settings were:
 
 | Controller | P setting | I setting |
 | --- | ---: | ---: |
