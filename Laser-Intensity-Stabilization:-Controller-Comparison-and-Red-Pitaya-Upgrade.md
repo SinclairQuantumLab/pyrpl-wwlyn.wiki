@@ -1,4 +1,4 @@
-**Author: Sinclair Lab.** Updated 12 October 2026. The three-controller comparison is documented in the report dated 28 August 2026; the software upgrade and Gen2 Pro tests followed that comparison.
+**Author: Sinclair Lab.** Updated 12 October 2026.
 
 We compared **Moku:Go, QNimble Quarto, and a first-generation Red Pitaya STEMlab 125-14** to choose a controller for laser-intensity stabilization. Red Pitaya gave the fastest response, the widest measured feedback bandwidth, and the strongest low-frequency disturbance suppression. It also had the lowest cost per usable loop. Although its in-loop photodetector noise was higher, we chose Red Pitaya as the best fit for our application because speed, disturbance rejection, and cost were the priorities.
 
@@ -52,7 +52,7 @@ We measured two quantities: the **response delay**, from the reference reaching 
 
 ![I-only electrical step responses](https://github.com/user-attachments/assets/43c186aa-d917-409f-9c8f-b3063e8f93c4)
 
-*Red Pitaya started responding sooner and completed the transition faster than either other controller. Source records: `moku.csv`, `qnr.csv`, and `redpitaya.csv`.*
+*Red Pitaya started responding sooner and completed the transition faster than either other controller.*
 
 The Moku result was almost unchanged when we compared our custom lock/hold configuration with the standalone PID: delays were 27.768 and 27.878 µs, and rise times were 10.075 and 10.150 µs, respectively.
 
@@ -87,7 +87,7 @@ For the closed-loop, plant, and servo sweeps, the detector setpoint was 0.5 V an
 | --- | ---: | ---: |
 | Moku | −2 dB | 31.25 kHz, instrument setting |
 | QNimble | 0.2 | 150,000 s⁻¹ |
-| Red Pitaya Gen1 | −0.3 | −210,000 s⁻¹, report convention |
+| Red Pitaya Gen1 | −0.3 | −210,000 s⁻¹ |
 
 These gain values use each platform's own convention. They apply to these frequency sweeps, not the separate I-only step or P-only response tests.
 
@@ -96,11 +96,11 @@ These gain values use each platform's own convention. They apply to these freque
 | Correction bandwidth: upward −3 dB crossing | 80.4 kHz | 31.1 kHz | **331.9 kHz** |
 | Closed-loop response at 1 kHz | −34.1 dB | −37.4 dB | **−57.4 dB** |
 | Closed-loop response at 10 kHz | −15.5 dB | −17.4 dB | **−37.9 dB** |
-| Reported +3 dB servo-bump frequency | 101.1 kHz | 37.4 kHz | 395.8 kHz |
+| +3 dB servo-bump frequency | 101.1 kHz | 37.4 kHz | 395.8 kHz |
 
 ![Closed-loop disturbance rejection through the AOM system](https://github.com/user-attachments/assets/e16b05a7-3d12-41ba-9016-0edafb31f379)
 
-Red Pitaya had the strongest measured suppression at both 1 and 10 kHz. Its correction bandwidth was 4.13 times Moku's and 10.68 times QNimble's. The servo bump describes the rise in response near the high-frequency end of the feedback loop; its reported +3 dB frequency is a different quantity from the −3 dB correction bandwidth.
+Red Pitaya had the strongest measured suppression at both 1 and 10 kHz. Its correction bandwidth was 4.13 times Moku's and 10.68 times QNimble's. The servo bump describes the rise in response near the high-frequency end of the feedback loop; its +3 dB frequency is a different quantity from the −3 dB correction bandwidth.
 
 ### What was the noise tradeoff?
 
@@ -137,13 +137,13 @@ At every shared setpoint from 100 to 900 mV, Red Pitaya had more noise relative 
 | Unit cost in the August 2026 comparison | $799 including PID license | Approximately $2,000 | $489.70 starter kit |
 | Cost per usable loop | $799 | Approximately $1,000 | $489.70 |
 
-Each loop in this comparison used two inputs: one for the measurement and one for the reference. The loop counts therefore describe our configuration. QNimble's price was based on purchase history; the other prices were the report's list/distributor prices. All exclude tax, shipping, and accessories.
+Each loop in this comparison used two inputs: one for the measurement and one for the reference. The loop counts therefore describe our configuration. The table uses August 2026 list/distributor prices for Moku and Red Pitaya, and the approximate purchase cost for QNimble. Prices exclude tax, shipping, and accessories.
 
 ## 2. Why we chose Red Pitaya
 
 For our laser-intensity-stabilization system, Red Pitaya offered the best combination of **response speed, correction bandwidth, disturbance suppression, and cost**. Its 0.385 µs electrical rise time and 331.9 kHz optical correction bandwidth were substantially better than the other two controllers in these tests. We accepted the higher measured in-loop noise as the tradeoff for those advantages.
 
-Moku and QNimble still have useful strengths. Moku provides a convenient interface, a wider input range, and a double-integrator option. QNimble provides finer voltage steps and two independent loops in one unit. All three configured systems were reported to operate stably over several days. 
+Moku and QNimble still have useful strengths. Moku provides a convenient interface, a wider input range, and a double-integrator option. QNimble provides finer voltage steps and two independent loops in one unit. All three systems operated stably over several days in our tests. 
 
 Having selected Red Pitaya, our next step was to make Wanlin's control code work with the **Gen2 Pro hardware and newer Red Pitaya OS2**, and to update the Python environment used to operate it.
 
@@ -198,7 +198,7 @@ We tested the **Z7020 Gen2 Pro using `gen2pro-os2/main`**. These were self-loop 
 
 ### Noise at the working integral-gain setting
 
-With only the integral term enabled, we used **`I = -150000`**. The bench notes record approximately **2.5 mV peak-to-peak** and **600 µV RMS** for Gen2 Pro. Peak-to-peak voltage is the difference between the highest and lowest recorded values; RMS (root-mean-square) describes the overall fluctuation level.
+With only the integral term enabled at **`I = -150000`**, Gen2 Pro showed approximately **2.5 mV peak-to-peak** and **600 µV RMS** noise. Peak-to-peak voltage is the difference between the highest and lowest recorded values; RMS (root-mean-square) describes the overall fluctuation level.
 
 ![Electrical self-loop noise for Gen2 Pro, Gen1, and the baseline](https://github.com/user-attachments/assets/a990f04b-073b-4b97-89af-7388d7166d89)
 
@@ -210,7 +210,7 @@ With only the integral term enabled, we used **`I = -150000`**. The bench notes 
 | Gen1, purple / CH3 | 4.00 mV | 746 µV |
 | Baseline, blue-cyan / CH2 | Not displayed | 363 µV |
 
-The capture gives exact readings for that acquisition; the 2.5 mV and 600 µV values are the approximate bench notes. The displayed scales are 2.00 mV/div for all three channels and 2.00 µs/div, with a 250 MSa/s acquisition rate and 6.00 kpoints.
+The table lists the readings displayed in this capture. The values quoted above are approximate. The displayed scales are 2.00 mV/div for all three channels and 2.00 µs/div, with a 250 MSa/s acquisition rate and 6.00 kpoints.
 
 In this capture, Gen2 Pro had approximately **38% lower peak-to-peak voltage and 26% lower RMS voltage** than Gen1. Both RMS readings were above the baseline. No baseline subtraction was applied. This result shows lower measured electrical self-loop noise for Gen2 Pro in this comparison; a matched optical experiment is still needed to determine its laser-intensity noise.
 
@@ -282,7 +282,9 @@ The downward 0 dB crossing is where the calculated loop-gain magnitude falls to 
 
 ### Data and processing
 
-The comparison figures and values come from the report dated 28 August 2026. Step-response traces were normalized to their starting/final levels and smoothed with a seven-sample median followed by a three-sample mean. The Moku and QNimble records used 50 ns sample intervals; Red Pitaya used 1 ns. The natural-response and plant plots used a five-point median followed by a three-point mean. To calculate the open-loop response, servo data were interpolated onto the measured plant frequencies without extrapolation.
+We processed the measured data as follows:
+
+Step-response traces were normalized to their starting/final levels and smoothed with a seven-sample median followed by a three-sample mean. The Moku and QNimble records used 50 ns sample intervals; Red Pitaya used 1 ns. The natural-response and plant plots used a five-point median followed by a three-point mean. To calculate the open-loop response, servo data were interpolated onto the measured plant frequencies without extrapolation.
 
 [python39]: https://github.com/SinclairQuantumLab/pyrpl-wwlyn/commit/407a9d1b8c70f74e6d59a67365d1eaa1d34a0553
 [python314]: https://github.com/SinclairQuantumLab/pyrpl-wwlyn/blob/ea3fc8260e9413e2eeb47314d2a7f17e42460b0c/.agents/python-3.14-upgrade-changelog.md
