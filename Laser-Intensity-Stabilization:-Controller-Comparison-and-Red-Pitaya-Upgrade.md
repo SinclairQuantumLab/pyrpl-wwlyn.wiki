@@ -10,7 +10,7 @@ We then wanted to use the same control system on a **Gen2 Pro Red Pitaya running
 
 The comparison used Moku:Go, QNimble Quarto, and a **Gen1 STEMlab 125-14 running Red Pitaya OS 1.04-18 and Python 3.9**. The Red Pitaya ran Wanlin's `max_hold_no_iir_improvement` PyRPL/FPGA code with the Python 3.9 compatibility update.
 
-For the laser test, each controller adjusted the analog input of an acousto-optic modulator (AOM) driver. The AOM changed the laser intensity, and a photodetector measured that intensity and returned the feedback signal. The controller acted to keep the detector voltage at the chosen setpoint. We also tested the controllers electrically, with the output connected directly back to the input, to measure their response without the optical system.
+For the laser test, each controller adjusted the analog input of an acousto-optic modulator (AOM) driver. The AOM changed the laser intensity, and a photodetector measured that intensity and returned the feedback signal. The controller acted to keep the detector voltage at the chosen setpoint. We also ran two electrical tests without the optical system: an I-only step-response test with the output fed back to the input, and a P-only open-loop frequency-response test with no feedback connection.
 
 The optical setup used a 780 nm laser, a Gooch & Housego 3100-126 AOM, a G&H 1100ADP-AD-1.5 driver, a PDA8A2 photodetector, and a 0.1 neutral-density filter. Moku and Red Pitaya used the same **double-pass AOM path**; QNimble used a **single-pass path** with the same component models. A 1.0 V driver-control signal produced approximately 1.7 V DC at the detector in both paths. The different optical paths must be considered when comparing QNimble with the other two systems.
 
@@ -39,6 +39,8 @@ Each controller compared the measured voltage with a target voltage, called the 
 
 ### How quickly did each controller respond?
 
+#### Electrical self-loop: I-only step response
+
 In the **I-only step test**, Output 1 was connected to Input 1, and Input 1 was controlled to follow the reference on Input 2. A waveform generator supplied a 1 kHz square wave switching between 0 and 200 mV. Only the integral term was enabled.
 
 We measured two quantities: the **response delay**, from the reference reaching 10% of its step to the response reaching 10%, and the **rise time**, for the response to move from 10% to 90%.
@@ -54,9 +56,13 @@ We measured two quantities: the **response delay**, from the reference reaching 
 
 The Moku result was almost unchanged when we compared our custom lock/hold configuration with the standalone PID: delays were 27.768 and 27.878 µs, and rise times were 10.075 and 10.150 µs, respectively.
 
-We also measured the **P-only input-to-output frequency response**, with the integral and derivative terms disabled. Each trace was referenced to its low-frequency gain and phase, so a fixed signal inversion was removed before measuring additional phase lag.
+#### Open-loop test: P-only frequency response
 
-| P-only electrical measurement | Moku | QNimble | Red Pitaya Gen1 |
+To measure how quickly each lockbox processed an input signal, we measured its **P-only open-loop frequency response**. A network analyzer applied a swept-frequency signal to the lockbox input and measured the output. The lockbox output was **not connected back to its input**. Only the proportional term was enabled; the integral and derivative terms were disabled.
+
+The change in output amplitude and phase with frequency characterized the lockbox's own input-to-output response. Each trace was referenced to its low-frequency gain and phase, so the phase-lag measurement excluded any fixed signal inversion.
+
+| P-only open-loop measurement | Moku | QNimble | Red Pitaya Gen1 |
 | --- | ---: | ---: | ---: |
 | Frequency at 90° of additional phase lag | 72.5 kHz | 35.2 kHz | **1.355–1.358 MHz** |
 | Frequency where magnitude falls by 3 dB | >764 kHz | 93.8 kHz | >2.0 MHz |
