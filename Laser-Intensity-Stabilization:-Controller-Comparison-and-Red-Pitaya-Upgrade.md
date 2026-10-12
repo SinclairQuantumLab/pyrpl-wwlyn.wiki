@@ -196,7 +196,7 @@ Software tests also checked installation, packaging, loader behavior, and source
 
 ## 4. Testing the upgraded Gen2 Pro
 
-We tested the **Z7020 Gen2 Pro using `gen2pro-os2/main`**. These were electrical self-loop tests, with the controller output fed back to its input. They checked the upgraded controller without the AOM and optical path used in the earlier laser measurements.
+We tested the **Z7020 Gen2 Pro using `gen2pro-os2/main`**. These were self-loop tests, with the controller output fed back to its input. They checked the upgraded controller without the AOM and optical path used in the earlier laser measurements.
 
 ### Noise at the working integral-gain setting
 
