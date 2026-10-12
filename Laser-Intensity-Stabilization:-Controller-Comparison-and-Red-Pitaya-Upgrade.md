@@ -139,8 +139,6 @@ At every shared setpoint from 100 to 900 mV, Red Pitaya had more noise relative 
 
 Each loop in this comparison used two inputs: one for the measurement and one for the reference. The loop counts therefore describe our configuration. QNimble's price was based on purchase history; the other prices were the report's list/distributor prices. All exclude tax, shipping, and accessories.
 
-The Red Pitaya resolution above follows the report's detailed hardware table; the headline table's 12-bit entry was inconsistent with the 14-bit ADC and the stated voltage step. Its ±20 V range applies to the **input**; the Gen1 RF output range is ±1 V.
-
 ## 2. Why we chose Red Pitaya
 
 For our laser-intensity-stabilization system, Red Pitaya offered the best combination of **response speed, correction bandwidth, disturbance suppression, and cost**. Its 0.385 µs electrical rise time and 331.9 kHz optical correction bandwidth were substantially better than the other two controllers in these tests. We accepted the higher measured in-loop noise as the tradeoff for those advantages.
