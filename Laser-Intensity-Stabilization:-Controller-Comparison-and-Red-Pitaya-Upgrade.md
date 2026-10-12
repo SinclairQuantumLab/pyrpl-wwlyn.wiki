@@ -143,7 +143,7 @@ Each loop in this comparison used two inputs: one for the measurement and one fo
 
 For our laser-intensity-stabilization system, Red Pitaya offered the best combination of **response speed, correction bandwidth, disturbance suppression, and cost**. Its 0.385 µs electrical rise time and 331.9 kHz optical correction bandwidth were substantially better than the other two controllers in these tests. We accepted the higher measured in-loop noise as the tradeoff for those advantages.
 
-Moku and QNimble still have useful strengths. Moku provides a convenient interface, a wider input range, and a double-integrator option. QNimble provides finer voltage steps and two independent loops in one unit. All three configured systems were reported to operate stably over several days. The report also notes that reconnecting Moku's magnetic power lead did not automatically restore its running configuration.
+Moku and QNimble still have useful strengths. Moku provides a convenient interface, a wider input range, and a double-integrator option. QNimble provides finer voltage steps and two independent loops in one unit. All three configured systems were reported to operate stably over several days. 
 
 Having selected Red Pitaya, our next step was to make Wanlin's control code work with the **Gen2 Pro hardware and newer Red Pitaya OS2**, and to update the Python environment used to operate it.
 
