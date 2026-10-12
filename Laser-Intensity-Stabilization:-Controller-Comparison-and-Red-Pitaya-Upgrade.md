@@ -222,8 +222,6 @@ When we increased the integral-gain magnitude to **`I = -1320000`**, the self-lo
 
 ![Gen2 Pro oscillation near 1.3 MHz](https://github.com/user-attachments/assets/758c2e26-83ec-4792-8dc0-f31e0a632298)
 
-*Spectrum-analyzer capture supplied as `caa.bmp`, converted losslessly to PNG. The displayed timestamp is 1 October 2026 at 04:43:02; no timezone is shown.*
-
 | Analyzer setting or reading | Value |
 | --- | ---: |
 | Peak marker frequency | **1.2933 MHz** |
@@ -235,7 +233,7 @@ When we increased the integral-gain magnitude to **`I = -1320000`**, the self-lo
 | Reference level | 0.00 dBm |
 | Sweep time | 1.000 ms |
 
-This measurement identifies the oscillation frequency at the stated gain and load condition. It does not measure the usable correction bandwidth. In particular, it is a different experiment from the Gen1 optical-loop bandwidth of 331.9 kHz and the Gen1 P-only 90° phase-lag frequency near 1.355 MHz.
+This measurement identifies the oscillation frequency at the stated gain and load condition. In particular, it is a different experiment from the Gen1 optical-loop bandwidth of 331.9 kHz and the Gen1 P-only 90° phase-lag frequency near 1.355 MHz.
 
 The recorded branch is known, but the exact tested commit, complete cabling, coupling, termination, and bandwidth-limit settings were not recorded with these captures. Those details should accompany a repeat measurement.
 
