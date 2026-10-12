@@ -277,8 +277,6 @@ The downward 0 dB crossing is where the calculated loop-gain magnitude falls to 
 
 The comparison figures and values come from the report dated 28 August 2026. Step-response traces were normalized to their starting/final levels and smoothed with a seven-sample median followed by a three-sample mean. The Moku and QNimble records used 50 ns sample intervals; Red Pitaya used 1 ns. The natural-response and plant plots used a five-point median followed by a three-point mean. To calculate the open-loop response, servo data were interpolated onto the measured plant frequencies without extrapolation.
 
-Key source records are `moku.csv`, `qnr.csv`, and `redpitaya.csv` for step response; `moku_nrt.csv`, `qnimble_nrt.csv`, and the three `rp_nrt_*.csv` records for P-only response; `moku_cl_1m.csv`, `qnimble cl 200k.csv`, and `rp_cl.csv` for optical disturbance rejection; and the plant/servo CSVs, including `rp_servo_3M.csv`, for the derived open-loop response. Detector SNR values came from bench notes. The Gen2 Pro results in Section 4 came from the later bench notes, `NewFile5.png`, and `caa.bmp`.
-
 [python39]: https://github.com/SinclairQuantumLab/pyrpl-wwlyn/commit/407a9d1b8c70f74e6d59a67365d1eaa1d34a0553
 [python314]: https://github.com/SinclairQuantumLab/pyrpl-wwlyn/blob/ea3fc8260e9413e2eeb47314d2a7f17e42460b0c/.agents/python-3.14-upgrade-changelog.md
 [uv]: https://github.com/SinclairQuantumLab/pyrpl-wwlyn/blob/ea3fc8260e9413e2eeb47314d2a7f17e42460b0c/.agents/uv-project-migration-changelog.md
