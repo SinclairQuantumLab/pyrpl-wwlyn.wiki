@@ -216,7 +216,7 @@ In this capture, Gen2 Pro had approximately **38% lower peak-to-peak voltage and
 
 ### Oscillation at higher integral gain
 
-When we increased the integral-gain magnitude to **`I = -1320000`**, the self-loop oscillated near **1.3 MHz** with the spectrum analyzer connected. The initial bench note estimated 1.27 MHz; the analyzer marker in the saved capture reads **1.2933 MHz**.
+When we increased the integral-gain magnitude to **`I = -1320000`**, the self-loop oscillated near **1.3 MHz** with the spectrum analyzer connected. The analyzer marker in the saved capture reads **1.2933 MHz**.
 
 ![Gen2 Pro oscillation near 1.3 MHz](https://github.com/user-attachments/assets/758c2e26-83ec-4792-8dc0-f31e0a632298)
 
@@ -232,8 +232,6 @@ When we increased the integral-gain magnitude to **`I = -1320000`**, the self-lo
 | Sweep time | 1.000 ms |
 
 This measurement identifies the oscillation frequency at the stated gain and load condition. In particular, it is a different experiment from the Gen1 optical-loop bandwidth of 331.9 kHz and the Gen1 P-only 90° phase-lag frequency near 1.355 MHz.
-
-The recorded branch is known, but the exact tested commit, complete cabling, coupling, termination, and bandwidth-limit settings were not recorded with these captures. Those details should accompany a repeat measurement.
 
 ## 5. Outcome and next measurements
 
