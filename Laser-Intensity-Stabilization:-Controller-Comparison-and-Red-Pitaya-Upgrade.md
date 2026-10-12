@@ -29,8 +29,6 @@ Each controller compared the measured voltage with a target voltage, called the 
 - **Control implementation:** We wrote firmware for two independent PID loops and a Python interface for configuring them. Each loop updated every 4 µs, or 250,000 times per second.
 - **Inputs and outputs:** Loop 1 used Input 1 for the measurement, Input 2 for the external setpoint, and Output 1 for the correction. Loop 2 used Inputs 3 and 4 and Output 2 in the same way. Each loop could also use a manual setpoint entered through the Python interface.
 - **HOLD behavior:** The firmware froze the current P, I, and D contributions, keeping the output voltage fixed until feedback resumed.
-- **Voltage limits:** Each output was restricted to 0–2 V. The integral (I) contribution was limited separately to ±2 V.
-- **Derivative calculation:** The derivative (D) term used the rate of change of the measured input voltage. The setpoint was excluded from this calculation.
 
 #### Red Pitaya Gen1
 
