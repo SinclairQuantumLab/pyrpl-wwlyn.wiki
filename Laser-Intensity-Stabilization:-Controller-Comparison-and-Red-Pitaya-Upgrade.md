@@ -237,7 +237,14 @@ This measurement identifies the oscillation frequency at the stated gain and loa
 
 The three-controller comparison led us to select **Red Pitaya for our laser-intensity-stabilization system**. We then adapted Wanlin's code to Python 3.14, Red Pitaya OS2, and the Gen2 Pro Z7020 hardware. Device tests confirmed operation of the upgraded version, and the later self-loop measurements showed lower electrical noise than the Gen1 capture and oscillation near 1.3 MHz at high integral gain.
 
-The next step is to measure the upgraded Gen2 Pro in the same optical feedback setup used for Gen1. This will establish how the electrical results translate into laser-intensity suppression, bandwidth, and noise. Further measurements should include repeated noise captures with matched instrument settings, an independent out-of-loop detector, loop gain and phase, and lock/hold and triggered-setpoint timing.
+The next step is to measure the upgraded Gen2 Pro in the same optical feedback setup used for Gen1. This will establish how the electrical results translate into laser-intensity suppression, bandwidth, and noise.
+
+Further tests should:
+
+- **Repeat the noise comparison:** Measure Gen1 and Gen2 Pro several times using the same oscilloscope settings and connections, to check whether the lower Gen2 Pro noise is reproducible.
+- **Check the laser intensity independently:** Measure the beam with a second photodetector whose signal is not used by the feedback controller. This checks the actual laser-intensity fluctuations independently of the detector used to control the loop.
+- **Check stability against oscillation:** Measure the feedback loop's gain and phase over a range of frequencies to assess how close the loop is to oscillation.
+- **Measure switching delays:** Record how long feedback takes to stop or resume after a HOLD or LOCK command, and how long the controller takes to apply a new setpoint after an external trigger.
 
 To reproduce the Pro tests, use [gen2pro-os2/main](https://github.com/SinclairQuantumLab/pyrpl-wwlyn/tree/gen2pro-os2/main), install its environment with `uv sync --extra test`, and select that environment's Python 3.14 notebook kernel. Use the branch's notebook and its explicitly selected Z7020 image. Keep existing notebook settings/results, and record the tested commit, OS, image hashes, calibration, wiring, gain settings, and load impedance. [Setup instructions][setup]
 
