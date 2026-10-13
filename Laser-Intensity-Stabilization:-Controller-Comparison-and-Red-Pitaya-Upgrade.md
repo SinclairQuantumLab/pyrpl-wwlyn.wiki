@@ -104,23 +104,23 @@ Red Pitaya had the strongest measured suppression at both 1 and 10 kHz. Its corr
 
 ### What was the noise tradeoff?
 
-We measured the DC detector voltage and its AC-coupled RMS fluctuations while the laser-intensity loop was operating. The DC voltage represented the signal, and the RMS fluctuations represented the noise. We calculated the signal-to-noise ratio (SNR) as `20 log10(DC voltage / AC RMS voltage)`. Higher SNR means smaller fluctuations relative to the signal.
+We measured the DC detector voltage and its AC-coupled RMS fluctuations while the laser-intensity loop was operating. The DC voltage represented the signal, and the RMS fluctuations represented the noise. For this comparison, we define the signal-to-noise ratio (SNR) using the factor-of-10 convention: `10 log10(DC voltage / AC RMS voltage)`. The calculation uses the measured DC voltage. Higher SNR means smaller fluctuations relative to the signal.
 
 | Detector setpoint | Moku SNR | QNimble SNR | Red Pitaya Gen1 SNR |
 | --- | ---: | ---: | ---: |
-| 100 mV | 26.1 dB | 25.7 dB | 20.6 dB |
-| 300 mV | 34.9 dB | 35.0 dB | 28.6 dB |
-| 500 mV | 38.4 dB | 38.8 dB | 31.8 dB |
-| 700 mV | 40.7 dB | 41.7 dB | 33.5 dB |
-| 900 mV | 42.2 dB | 43.6 dB | 34.9 dB |
-| 1000 mV | — | — | 35.3 dB |
-| 1100 mV | 43.4 dB | 45.4 dB | — |
-| 1300 mV | 44.6 dB | 46.8 dB | — |
-| 1500 mV | 46.4 dB | 47.8 dB | — |
+| 100 mV | 13.0 dB | 12.8 dB | 10.3 dB |
+| 300 mV | 17.4 dB | 17.5 dB | 14.3 dB |
+| 500 mV | 19.2 dB | 19.4 dB | 15.9 dB |
+| 700 mV | 20.4 dB | 20.8 dB | 16.8 dB |
+| 900 mV | 21.1 dB | 21.8 dB | 17.5 dB |
+| 1000 mV | — | — | 17.6 dB |
+| 1100 mV | 21.7 dB | 22.7 dB | — |
+| 1300 mV | 22.3 dB | 23.4 dB | — |
+| 1500 mV | 23.2 dB | 23.9 dB | — |
 
 At the 500 mV setpoint, for example, Moku measured 508 mV DC with 6.10 mV RMS noise, QNimble measured 494 mV DC with 5.68 mV RMS noise, and Red Pitaya measured 501 mV DC with 12.90 mV RMS noise.
 
-At every shared setpoint from 100 to 900 mV, Red Pitaya had more noise relative to the detector signal: its SNR was 5.5–7.3 dB below Moku and 5.1–8.7 dB below QNimble. These readings came from the detector used by the feedback loop. An independent detector outside the loop would be needed to compare out-of-loop laser stability.
+At every shared setpoint from 100 to 900 mV, Red Pitaya had more noise relative to the detector signal: its SNR was 2.7–3.6 dB below Moku and 2.5–4.4 dB below QNimble. These readings came from the detector used by the feedback loop. An independent detector outside the loop would be needed to compare out-of-loop laser stability.
 
 ### Hardware and cost
 
